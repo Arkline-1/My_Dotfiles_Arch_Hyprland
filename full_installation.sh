@@ -200,6 +200,7 @@ yay -S --needed --noconfirm perl-image-exiftool
 yay -S --needed --noconfirm binwalk
 yay -S --needed --noconfirm python-pyjwt
 yay -S --needed --noconfirm python-pwntools
+yay -S --needed --noconfirm python-aiohttp
 yay -S --needed --noconfirm python-sympy
 yay -S --needed --noconfirm python-pipx
 yay -S --needed --noconfirm ghidra
@@ -212,6 +213,7 @@ yay -S --needed --noconfirm gobuster
 yay -S --needed --noconfirm ffuf
 yay -S --needed --noconfirm hashcat
 yay -S --needed --noconfirm john
+yay -S --needed --noconfirm nc
 
 yay -S --needed --noconfirm burpsuite
 yay -S --needed --noconfirm zsteg
