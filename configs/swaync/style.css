@@ -1,0 +1,105 @@
+/* Catppuccin Mocha. Дополняет стандартную тему swaync */
+@define-color base #1e1e2e;
+@define-color crust #11111b;
+@define-color text #cdd6f4;
+@define-color subtext #a6adc8;
+@define-color surface #313244;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+
+:root {
+  --notification-icon-size: 48px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+/* ---------- Всплывающие уведомления: карточки ---------- */
+.notification-row .notification-background .notification {
+  background: alpha(@base, 0.92);
+  border: 2px solid @mauve;
+  border-radius: 24px;
+  box-shadow: none;
+  color: @text;
+}
+.notification-row .notification-background .notification.critical {
+  border-color: @red;
+}
+.notification-row .notification-background .notification .notification-default-action {
+  background: transparent;
+  color: @text;
+  border-radius: 22px;
+  padding: 8px;
+}
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background: alpha(@surface, 0.6);
+}
+.notification-content .image {
+  color: @mauve;
+  margin-right: 12px;
+}
+.notification.critical .notification-content .image {
+  color: @red;
+}
+.notification-content .summary { color: @text; font-size: 15px; font-weight: bold; }
+.notification-content .body    { color: @subtext; font-size: 13px; }
+.notification-content .time    { color: @subtext; font-size: 11px; }
+
+.close-button {
+  background: @surface;
+  color: @text;
+}
+.close-button:hover { background: @red; color: @crust; }
+
+/* ---------- Панель ---------- */
+.control-center {
+  background: alpha(@base, 0.94);
+  border: 2px solid @mauve;
+  border-radius: 24px;
+  color: @text;
+  padding: 8px;
+}
+.control-center .notification-row .notification-background .notification {
+  background: @crust;
+  border: none;
+  border-radius: 16px;
+}
+.control-center .notification-row .notification-background .notification.critical {
+  border: 2px solid @red;
+}
+
+.widget-title { color: @text; font-size: 18px; font-weight: bold; margin: 8px; }
+.widget-title > button {
+  background: @surface;
+  color: @text;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.widget-title > button:hover { background: @mauve; color: @crust; }
+
+.widget-dnd {
+  background: @surface;
+  color: @text;
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin: 8px;
+}
+.widget-dnd > switch { background: #45475a; border-radius: 14px; }
+.widget-dnd > switch:checked { background: @mauve; }
+.widget-dnd > switch slider { background: @text; border-radius: 12px; }
+
+.widget-mpris .widget-mpris-player { border-radius: 16px; }
+
+/* Убираем серую подложку у выделенной карточки и группы */
+.notification-row,
+.notification-row:focus,
+.notification-row:hover,
+.notification-group,
+.notification-group:focus,
+.notification-group:hover {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
