@@ -1,0 +1,17 @@
+return {
+    terminal           = "kitty",
+    fileManager        = "thunar",
+    menu               = "rofi -show drun",
+    browser            = "firefox",
+    developEnvironment = "codium",
+    textEditor         = "subl",
+    knowledgeBase      = "obsidian",
+    gameLauncher       = "steam",
+    vpnClient          = "happ",
+    messenger_d        = "vesktop",
+    messenger_t        = "telegram-desktop",
+    -- passwordManager = "keepassxc",
+    wallpaper          = os.getenv("HOME") .. "/.config/rofi/scripts/wallpaper.sh",
+    powermenu          = os.getenv("HOME") .. "/.config/rofi/scripts/powermenu.sh",
+    fast_cals          = os.getenv("HOME") .. "/.config/rofi/scripts/calc.sh",
+}
