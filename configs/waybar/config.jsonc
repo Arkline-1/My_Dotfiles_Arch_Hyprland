@@ -1,0 +1,128 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 4,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "battery",
+        "pulseaudio",
+        "pulseaudio/slider",
+        "keyboard-state",
+        "hyprland/language",
+	    "network",
+        "bluetooth",
+        "user",
+        "custom/notification",
+        "custom/power"
+    ],
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫", "none": "󰂚",
+            "dnd-notification": "󰂛", "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫", "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛", "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": false,
+        "on-click": "~/.config/rofi/scripts/powermenu.sh"
+    },
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        // Колесо над номерами: вверх = предыдущий стол, вниз = следующий (1..10)
+        "on-scroll-up": "hyprctl eval 'local w = hl.get_active_workspace().id - 1; if w >= 1 then hl.dispatch(hl.dsp.focus({ workspace = w })) end'",
+        "on-scroll-down": "hyprctl eval 'local w = hl.get_active_workspace().id + 1; if w <= 10 then hl.dispatch(hl.dsp.focus({ workspace = w })) end'",
+        "smooth-scrolling-threshold": 1,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        }
+    },
+    "battery": {
+        "interval": 60,
+        "format": "{capacity}% {icon}",
+        "states": { "warning": 30, "critical": 15 },
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        }
+    },
+    "bluetooth": {
+      "format": "",
+      "format-disabled": "", // an empty format will hide the module
+      "format-connected": " {num_connections}",
+      "tooltip-format": "{controller_alias}\t{controller_address}",
+      "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+      //"on-click": "exec kitty --title=bluetui -e bluetui"
+    },
+    "clock": {
+        "timezone": "Local",
+        "format": "{:%d %b, %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format": "{essid}",
+        "on-click": "kitty --class nmtui -e nmtui",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+	    "tooltip": false,
+        //"on-click": "exec nmrs"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": " {volume}%",
+        "format-muted": "  Muted",
+        "format-icons": {
+            "headphone": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol"
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "keyboard-state": {
+        "capslock": true,
+	"format": "{icon}",
+        "format-icons": {
+            "locked": "󰪛",
+	        "unlocked": "󰪛"
+        }
+    },
+    "hyprland/language": {
+        "format": "{short} {variant}",
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+    "user": {
+        "format": " {user}",
+        "interval": 60,
+        // при 30 модуль не помещался в панель высотой 36
+        "height": 20,
+        "width": 20,
+        "icon": true
+    }
+}
+

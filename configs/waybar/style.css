@@ -1,0 +1,219 @@
+/* Catppuccin Mocha Palette */
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color crust #11111b;
+@define-color text #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color surface0 #313244;
+@define-color surface1 #43465e;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+@define-color sapphire #74c7ec;
+@define-color green #a6e3a1;
+@define-color yellow #f9e2af;
+@define-color flamingo #f2cdcd;
+@define-color red #f38ba8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px; /* Среднее между 13 и 15 */
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @base;
+    color: @text;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-bottom: 2px solid @surface0;
+}
+
+/* Левый блок: Ворксейсы */
+#workspaces {
+    background-color: @mantle;
+    /* снизу 6px: 2px из них занимает рамка панели */
+    margin: 4px 4px 6px;
+    padding: 0 4px;
+    border-radius: 8px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @subtext0;
+    background-color: transparent;
+}
+
+#workspaces button.active {
+    background-color: @surface0;
+    border-radius: 6px;
+    color: @blue;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#workspaces button:hover {
+    background-color: @surface0;
+    border-radius: 6px;
+    color: @text;
+}
+
+/* Центральный блок: Часы */
+#clock {
+    background-color: @mantle;
+    color: @lavender;
+    padding: 0 16px;
+    margin: 4px 4px 6px;
+    border-radius: 8px;
+}
+
+/* Правый блок: Модули */
+#pulseaudio, #keyboard-state, #language, #user, #network, #battery, #bluetooth {
+    background-color: @mantle;
+    padding: 0 12px;
+    margin: 4px 2px 6px;
+    border-radius: 8px;
+}
+
+#pulseaudio {
+    color: @lavender;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    margin-right: 0px;
+}
+
+/* Батарея */
+#battery {
+    color: @green;
+}
+
+#battery.warning:not(.charging) {
+    color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+}
+
+/* Ползунок громкости */
+#pulseaudio-slider {
+    background-color: @mantle;
+    padding: 0 8px;
+    margin: 4px 2px 6px;
+    margin-left: 0px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    min-width: 80px;
+}
+
+#pulseaudio-slider slider {
+    min-height: 0px;
+    min-width: 0px;
+    opacity: 0;
+    background-image: none;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+#pulseaudio-slider highlight {
+    min-height: 4px;
+    border-radius: 2px;
+    background-color: @lavender;
+}
+
+#pulseaudio-slider trough {
+    min-height: 4px;
+    border-radius: 2px;
+    background-color: @surface0;
+}
+
+/* Caps Lock */
+#keyboard-state {
+    color: @subtext0;
+}
+
+#keyboard-state label.locked {
+    color: @blue;
+}
+
+/* Раскладка */
+#language {
+    color: @lavender;
+}
+
+/* Пользователь */
+#user {
+    color: @lavender;
+    margin-right: 4px;
+}
+
+/* Кнопка питания */
+#custom-power {
+    background-color: @mantle;
+    color: @red;
+    padding: 0 12px;
+    margin: 4px 4px 6px 2px;
+    border-radius: 8px;
+}
+
+#custom-power:hover {
+    background-color: @surface0;
+}
+
+/* === Цвета: вариант 3 === */
+@define-color mauve #cba6f7;
+@define-color peach #fab387;
+@define-color maroon #eba0ac;
+@define-color teal #94e2d5;
+@define-color sky #89dceb;
+@define-color pink #f5c2e7;
+@define-color rosewater #f5e0dc;
+#clock { color: @mauve; box-shadow: inset 0 -2px @mauve; }
+#battery { color: @green; box-shadow: inset 0 -2px @green; }
+#pulseaudio { color: @peach; box-shadow: inset 0 -2px @peach; }
+#language { color: @yellow; box-shadow: inset 0 -2px @yellow; }
+#network { color: @teal; box-shadow: inset 0 -2px @teal; }
+#bluetooth { color: @sky; box-shadow: inset 0 -2px @sky; }
+#user { color: @blue; box-shadow: inset 0 -2px @blue; }
+#custom-power { color: @red; box-shadow: inset 0 -2px @red; }
+#keyboard-state { box-shadow: inset 0 -2px @rosewater; color: @rosewater; }
+#pulseaudio-slider { box-shadow: inset 0 -2px @peach; }
+/* белая полоса громкости; background-image: none убирает заливку GTK-темы */
+#pulseaudio-slider trough highlight {
+    background-image: none;
+    background-color: @text;
+    border: none;
+    box-shadow: none;
+}
+#workspaces button.active { color: @mauve; }
+#keyboard-state label.locked { color: @red; }
+
+/* Значки Caps Lock и сети по центру: в шрифте Mono значок не вылезает за свою ширину */
+#keyboard-state label,
+#network {
+    font-family: "JetBrainsMono Nerd Font Mono";
+    font-size: 18px;
+}
+
+#keyboard-state label {
+    padding: 0;
+    margin: 0;
+}
+
+/* Кнопка уведомлений */
+#custom-notification {
+    font-family: "JetBrainsMono Nerd Font Mono";
+    font-size: 18px;
+    padding: 0 12px;
+    background-color: @mantle;
+    margin: 4px 2px 6px;
+    border-radius: 8px;
+    color: @mauve;
+    box-shadow: inset 0 -2px @mauve;
+}
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification { color: @subtext0; }
