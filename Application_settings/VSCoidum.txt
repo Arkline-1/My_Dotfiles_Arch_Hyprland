@@ -2,7 +2,7 @@ Ctrl + Shift + P -> Open User Settings (JSON):
 ```json
 {
     // Установить собственный шрифт и его размеры
-    "editor.fontFamily": "'JetBrains Mono Nerd Font', 'bold', bold",
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', 'bold', bold",
     "editor.fontLigatures": true,
     "editor.fontSize": 20,
 
