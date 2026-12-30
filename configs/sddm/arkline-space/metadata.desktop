@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Arkline Space
+Description=Catppuccin Mocha, в стиле hyprlock
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=arkline-space
+Theme-API=2.0
+QtVersion=6
