@@ -1,0 +1,61 @@
+configuration {
+    font:                        "JetBrainsMono Nerd Font Medium 13";
+}
+
+@theme "/dev/null"
+
+* {
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    width:                       480px;
+    border:                      2px;
+    border-color:                #cba6f7; /* Mauve */
+    border-radius:               12px;
+    background-color:            #1e1e2e; /* Base */
+}
+
+mainbox {
+    children:                    [ "inputbar" ];
+}
+
+/* Одна строка: значок, выражение, ответ */
+inputbar {
+    orientation:                 horizontal;
+    children:                    [ "prompt", "entry", "message" ];
+    spacing:                     14px;
+    padding:                     16px 20px;
+}
+
+prompt {
+    text-color:                  #cba6f7;
+    vertical-align:              0.5;
+}
+
+entry {
+    expand:                      true;
+    placeholder:                 "Выражение...";
+    placeholder-color:           #6c7086;
+    vertical-align:              0.5;
+}
+
+/* expand: true обязателен, иначе ширина ответа равна нулю */
+message {
+    expand:                      true;
+    vertical-align:              0.5;
+}
+
+textbox {
+    text-color:                  #a6e3a1; /* Green */
+    horizontal-align:            1;
+    vertical-align:              0.5;
+}
+
+listview {
+    enabled:                     false;
+}

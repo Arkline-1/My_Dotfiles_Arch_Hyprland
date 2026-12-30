@@ -1,0 +1,88 @@
+configuration {
+    show-icons:                 true;
+    font:                       "JetBrainsMono Nerd Font Medium 11";
+}
+
+@theme "/dev/null"
+
+* {
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+}
+
+window {
+    transparency:                "real";
+    fullscreen:                  true;
+    background-color:            #11111bcc; /* Crust, 80% */
+}
+
+mainbox {
+    children:                    [ "dummy", "listview", "inputbar", "dummy" ];
+    spacing:                     28px;
+}
+
+/* Распорки для центрирования по вертикали */
+dummy {
+    expand:                      true;
+}
+
+/* Лента из высоких скошенных срезов */
+listview {
+    expand:                      false;
+    layout:                      vertical;
+    flow:                        horizontal;
+    columns:                     7;
+    lines:                       1;
+    fixed-columns:               true;
+    cycle:                       true;
+    scrollbar:                   false;
+    spacing:                     0px;
+    margin:                      0px 20px;
+}
+
+element {
+    orientation:                 vertical;
+    spacing:                     8px;
+    padding:                     0px;
+    cursor:                      pointer;
+}
+
+element-icon {
+    size:                        540px;    /* равно высоте миниатюры */
+    squared:                     false;
+    horizontal-align:            0.5;
+    cursor:                      inherit;
+}
+
+/* Плашка и название: прозрачные у всех, фиолетовые у выбранной */
+element-text {
+    text-color:                  transparent;
+    font:                        "JetBrainsMono Nerd Font Medium 11";
+    horizontal-align:            0.5;
+    margin:                      0px 38px 0px 2px;    /* плашка по нижнему краю среза */
+    padding:                     8px 0px 0px 0px;
+    border:                      5px 0px 0px 0px;
+    border-color:                transparent;
+    cursor:                      inherit;
+}
+
+element-text selected {
+    text-color:                  #cba6f7; /* Mauve */
+    border-color:                #cba6f7;
+}
+
+/* Поиск по имени: просто начните печатать */
+inputbar {
+    expand:                      false;
+    children:                    [ "entry" ];
+    margin:                      0px 760px;
+    padding:                     8px 16px;
+    border-radius:               12px;
+    background-color:            #1e1e2e;
+}
+
+entry {
+    placeholder:                 "Поиск...";
+    placeholder-color:           #6c7086;
+    horizontal-align:            0.5;
+}

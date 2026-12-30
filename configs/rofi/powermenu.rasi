@@ -1,0 +1,74 @@
+/* Меню питания: затемнённый экран и карточка с шестью плитками (Catppuccin Mocha) */
+configuration {
+    show-icons:                  true;
+}
+
+@theme "/dev/null"
+
+* {
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+}
+
+window {
+    transparency:                "real";
+    fullscreen:                  true;
+    background-color:            #11111ba6; /* Crust, 65% */
+}
+
+mainbox {
+    children:                    [ "listview" ];
+    /* центрируем карточку 1080x218 на любом мониторе */
+    padding:                     calc( 50% - 109px ) calc( 50% - 540px );
+}
+
+listview {
+    columns:                     6;
+    lines:                       1;
+    fixed-columns:               true;
+    cycle:                       true;
+    scrollbar:                   false;
+    spacing:                     14px;
+    padding:                     20px;
+    border:                      2px;
+    border-color:                #cba6f766;
+    border-radius:               28px;
+    background-color:            #1e1e2ecc; /* Base */
+}
+
+element {
+    orientation:                 vertical;
+    children:                    [ "element-icon" ];
+    padding:                     10px 0px;
+    border:                      2px;
+    border-radius:               18px;
+    cursor:                      pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            #31324499; /* Surface0 */
+    border-color:                #45475a80;
+}
+
+element selected.normal {
+    background-color:            #cba6f740; /* Mauve */
+    border-color:                #cba6f7;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:            #f38ba826; /* Red */
+    border-color:                #f38ba84d;
+}
+
+element selected.urgent {
+    background-color:            #f38ba866;
+    border-color:                #f38ba8;
+}
+
+element-icon {
+    size:                        150px;
+    horizontal-align:            0.5;
+    cursor:                      inherit;
+}

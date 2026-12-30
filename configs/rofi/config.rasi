@@ -1,0 +1,110 @@
+configuration {
+    modi:                       "drun,run";
+    show-icons:                 true;
+    icon-theme:                 "Papirus-Dark";
+    display-drun:               " ";
+    display-run:                "";
+    drun-display-format:        "{name}";
+    font:                       "JetBrainsMono Nerd Font Medium 11";
+}
+
+/* ЭТА СТРОКА ОТКЛЮЧАЕТ БЕЖЕВУЮ ТЕМУ */
+@theme "/dev/null"
+
+* {
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+    margin:                      0px;
+    padding:                     0px;
+    border:                      0px;
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       550px;
+    enabled:                     true;
+
+    border:                      2px;
+    border-color:                #cba6f7; /* Фиолетовый Mauve */
+    border-radius:               12px;
+    background-color:            #1e1e2e; /* Catppuccin Mocha Base */
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0px;
+    background-color:            transparent;
+    children:                    [ "inputbar", "listview" ];
+}
+
+inputbar {
+    enabled:                     true;
+    orientation:                 horizontal; /* Выстраиваем строго в линию */
+    spacing:                     14px;       /* Расстояние между лупой и текстом */
+    padding:                     14px 22px;
+    background-color:            #11111b;    /* Crust */
+    children:                    [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  #cba6f7;    /* Фиолетовый Mauve */
+    font:                        "JetBrainsMono Nerd Font Medium 13";
+    vertical-align:              0.5;        /* Центрирование внутри самого элемента */
+    horizontal-align:            0.5;
+}
+
+entry {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+    placeholder:                 "Поиск приложений...";
+    placeholder-color:           #6c7086;
+    vertical-align:              0.5;        /* Центрирование текста ввода */
+    blink:                       true;       /* Включаем мигающий курсор */
+}
+
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       7;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    
+    spacing:                     6px;
+    margin:                      12px;
+    background-color:            transparent;
+}
+
+element {
+    enabled:                     true;
+    spacing:                     12px;
+    padding:                     8px 12px;
+    border-radius:               8px;
+    background-color:            transparent;
+    text-color:                  #cdd6f4;
+}
+
+element selected {
+    background-color:            #313244; /* Surface0 */
+    text-color:                  #cba6f7; /* Фиолетовый Mauve */
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        24px;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+}
