@@ -4,7 +4,7 @@ Ctrl + Shift + P -> Open User Settings (JSON):
     // Установить собственный шрифт и его размеры
     "editor.fontFamily": "'JetBrains Mono Nerd Font', 'bold', bold",
     "editor.fontLigatures": true,
-    "editor.fontSize": 24,
+    "editor.fontSize": 20,
 
     // Установить иконки и настроить их
     "workbench.iconTheme": "catppuccin-mocha",
